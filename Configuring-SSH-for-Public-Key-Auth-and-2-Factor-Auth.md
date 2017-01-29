@@ -39,7 +39,7 @@ Uncomment this line:
 Make sure sshd_config has both of these lines:
 ```
 PubkeyAuthentication yes
-AuthorizedKeysFile .ssh/authorized_keys
+#AuthorizedKeysFile     %h/.ssh/authorized_keys
 ```
 
 ##Enable two-factor authentication
