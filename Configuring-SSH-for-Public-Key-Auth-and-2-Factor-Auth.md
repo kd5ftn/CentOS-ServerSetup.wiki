@@ -92,6 +92,14 @@ cd google-authenticator-libpam
 ./configure
 make
 sudo make install
+sudo ln -s /usr/local/lib/security/pam_google_authenticator.so pam_google_authenticator.so
+sudo ln -s /usr/local/lib/security/pam_google_authenticator.la pam_google_authenticator.la
 ```
+
+Add the following line to /etc/pam.d/sshd
+`auth required pam_google_authenticator.so`
+
+Run google-authenticator as your login user
+`google-authenticator`
 
 ###Restart SSHD
