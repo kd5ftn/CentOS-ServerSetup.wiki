@@ -16,7 +16,7 @@ More details on SSH configuration from the CentOS Wiki: https://wiki.centos.org/
 
 #To start, Edit the sshd config file:
 
-`sudo vi /etc/ssh/sshd_config`
+`$ sudo vi /etc/ssh/sshd_config`
 
 ##Change the default port
 I know there's a lot of different views on security through obscurity, but from my experience, a SSH server on a non-standard port is going to get a lot less unauthorized traffic. Changing the port doesn't increase security, but it should keep my log files shorter.
@@ -25,44 +25,59 @@ I know there's a lot of different views on security through obscurity, but from 
 
 **If using SELinux or FirewallD, follow the instructions to configure them for the new port after editing sshd_config**
 ###Disable Protocol 1
-`Protocol 2`, add or uncomment this line.
+Uncomment this line:
+`Protocol 2`
 
 ##Disable Root Login
-`PermitRootLogin no` - We'll use the sudo user account for remote login
+`PermitRootLogin no` 
 
 ##Disable Password Login
-`PasswordAuthentication no` - We'll use only Public Key Authentication
+`PasswordAuthentication no`
 
 ##Confirm Public Key Authentication
 Make sure sshd_config has both of these lines:
-`PubkeyAuthentication yes`
-`AuthorizedKeysFile .ssh/authorized_keys`
+```
+PubkeyAuthentication yes
+AuthorizedKeysFile .ssh/authorized_keys
+```
 
 ##Enable two-factor authentication
+```
 UsePAM yes
 ChallengeResponseAuthentication yes
 AuthenticationMethods publickey,keyboard-interactive
+```
 
-
-## After editing sshd_config
+# After editing sshd_config
 We'll need to tell SSHD to reload it's configuration, but need to make sure that it's accessible first.
 
 ###If changed from the default port
 
 ####Tell SELinux about the new port
 If you want to change the port on a SELinux system, you have to tell SELinux about this change.
-`> semanage port -a -t ssh_port_t -p tcp #PORTNUMBER`
+`$ semanage port -a -t ssh_port_t -p tcp #PORTNUMBER`
 
 ####Tell FirewallD about the new port
-`> firewall-cmd --add-port 2345/tcp --permanent`
+`$ firewall-cmd --add-port 2345/tcp --permanent`
 
 ###Setup Two-Factor Authentication
 Using Google Authenticator's PAN Module here: https://github.com/google/google-authenticator-libpam
-If binary is available: `yum install google-authenticator`
+
+If binary is available: `$ yum install google-authenticator`
+
 It doesn't seem to be included in CentOS7 or EPEL, so we can build it from the source:
-`yum install git` - If git isn't installed yet
-`git clone https://github.com/google/google-authenticator-libpam.git`
 
+If git isn't installed yet:
+`$ yum install git`
 
+```bash
+cd
+git clone https://github.com/google/google-authenticator-libpam.git
+cd google-authenticator-libpam
+./bootstrap.sh
+./configure
+make
+sudo make install
+```
 
 ###Restart SSHD
