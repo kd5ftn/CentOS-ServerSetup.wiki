@@ -48,7 +48,7 @@ Now move the authorized_keys:
 
 Give the user access permissions to the authorized_keys file:
 
-`> sudo chown user:user /home/userauthorized_keys`
+`> sudo chown user:user /home/user/.ssh/authorized_keys`
 
 ###Test Login
 Exit the ssh connection:
