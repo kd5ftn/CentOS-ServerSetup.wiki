@@ -61,14 +61,28 @@ If you want to change the port on a SELinux system, you have to tell SELinux abo
 `$ firewall-cmd --add-port 2345/tcp --permanent`
 
 ###Setup Two-Factor Authentication
-Using Google Authenticator's PAN Module here: https://github.com/google/google-authenticator-libpam
-
+Using Google Authenticator's PAM Module here: https://github.com/google/google-authenticator-libpam
+More details on setup here: https://arfore.wordpress.com/2016/08/28/configure-google-authenticator-on-centos-7/
 If binary is available: `$ yum install google-authenticator`
 
 It doesn't seem to be included in CentOS7 or EPEL, so we can build it from the source:
 
-If git isn't installed yet:
-`$ yum install git`
+Dependencies:
+* autoconf
+* automake
+* bind-utils
+* gcc
+* libtool
+* make
+* nmap-netcat
+* ntp
+* pam-devel
+* unzip
+* git
+
+Install them with:
+`$ sudo yum install autoconf automake bind-utils gcc libtool make nmap-netcat ntp pam-devel unzip git`
+
 
 ```bash
 cd
