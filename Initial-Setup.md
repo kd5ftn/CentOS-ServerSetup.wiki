@@ -9,6 +9,22 @@ Choose the option to import existing SSH public keys
 ###Initial Login
 `> ssh root@ip`
 
+###Setup Hostname
+Confirm current hostname with `hostname`. To change:
+
+`hostname myserver`
+`vi /etc/hosts` - Add hostname to first line with 127.0.0.1
+
+###Setup Timezone
+More details:
+https://www.vultr.com/docs/setup-timezone-and-ntp-on-centos-6
+
+```
+timedatectl set-timezone America/Chicago
+timedatectl set-local-rtc 0
+```
+
+
 ###Create user with sudo access
 We want to disable root login over SSH, so let's make a user with sudo access.
 Users in the "wheel" group are given sudo access in CentOS7:
