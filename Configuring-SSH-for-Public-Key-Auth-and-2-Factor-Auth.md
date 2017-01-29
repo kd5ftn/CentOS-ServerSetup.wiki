@@ -122,4 +122,6 @@ $ firewall-cmd --list-all
 ```
 
 ###Restart SSHD
+
 `$ sudo systemctl restart sshd && systemctl status sshd`
+After running this, keep this SSH session active, and open a new shell to test logging in with the new settings.
