@@ -47,5 +47,12 @@ Once sucessfully logged in as the user, let's test and confirm we have sudo acce
 
 `> ls -la /root`
 
+###Update the system:
+`sudo yum update`
+
+###Add the EPEL-Release Repo:
+`sudo yum install epel-release`
+
 ###Install some favorite apps:
 `sudo yum install git nano tree tmux htop`
+
