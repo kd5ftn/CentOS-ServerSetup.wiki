@@ -46,3 +46,6 @@ Reconnect as the user:
 Once sucessfully logged in as the user, let's test and confirm we have sudo access:
 
 `> ls -la /root`
+
+###Install some favorite apps:
+`sudo yum install git nano tree tmux htop`
