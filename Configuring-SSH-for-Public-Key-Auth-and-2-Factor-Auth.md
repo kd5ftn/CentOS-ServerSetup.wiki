@@ -23,7 +23,8 @@ I know there's a lot of different views on security through obscurity, but from 
 
 `Port XX` Replace 'xx' with your favorite number. Keep it below 1024 to confirm the service is running as root.
 
-**If using SELinux or FirewallD, follow the instructions to configure them for the new port after editing sshd_config**
+**If using SELinux or FirewallD, follow the instructions to configure them for the new port after editing**
+
 ###Disable Protocol 1
 Uncomment this line:
 `Protocol 2`
@@ -47,18 +48,6 @@ UsePAM yes
 ChallengeResponseAuthentication yes
 AuthenticationMethods publickey,keyboard-interactive
 ```
-
-# After editing sshd_config
-We'll need to tell SSHD to reload it's configuration, but need to make sure that it's accessible first.
-
-###If changed from the default port
-
-####Tell SELinux about the new port
-If you want to change the port on a SELinux system, you have to tell SELinux about this change.
-`$ semanage port -a -t ssh_port_t -p tcp #PORTNUMBER`
-
-####Tell FirewallD about the new port
-`$ firewall-cmd --add-port 2345/tcp --permanent`
 
 ###Setup Two-Factor Authentication
 Using Google Authenticator's PAM Module here: https://github.com/google/google-authenticator-libpam
@@ -104,4 +93,33 @@ Add the following line to /etc/pam.d/sshd
 Run google-authenticator as your login user
 `google-authenticator`
 
+###Reload SSHD with new settings
+
+###If changed from the default port
+####SELinux
+If you're unsure if SELinux is being used, run:
+
+`$ getenforce`
+
+If you want to change the port on a SELinux system, you have to tell SELinux about this change.
+
+`$ sudo semanage port -a -t ssh_port_t -p tcp #PORTNUMBER`
+
+
+####FirewallD
+If you're unsure if FirwallD is being used, run:
+
+```
+$ sudo su
+$ firewall-cmd --state
+```
+
+Add the new port to FirewallD permanently, then restart the service, and confirm that it's been added:
+```
+$ sudo firewall-cmd --add-port 2345/tcp --permanent
+$ systemctl restart firewalld
+$ firewall-cmd --list-all
+```
+
 ###Restart SSHD
+`$ sudo systemctl restart sshd && systemctl status sshd`
