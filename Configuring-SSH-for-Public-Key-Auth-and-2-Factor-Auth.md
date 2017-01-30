@@ -32,21 +32,19 @@ Uncomment this line:
 ##Disable Root Login
 `PermitRootLogin no` 
 
-##Disable Password Login
-`PasswordAuthentication no`
-
 ##Confirm Public Key Authentication
 Make sure sshd_config has both of these lines:
 ```
 PubkeyAuthentication yes
-#AuthorizedKeysFile     %h/.ssh/authorized_keys
+AuthorizedKeysFile     %h/.ssh/authorized_keys
 ```
 
 ##Enable two-factor authentication
 ```
-UsePAM yes
 ChallengeResponseAuthentication yes
+UsePAM yes
 AuthenticationMethods publickey,keyboard-interactive
+PasswordAuthentication no
 ```
 
 ###Setup Two-Factor Authentication
@@ -87,8 +85,14 @@ sudo ln -s /usr/local/lib/security/pam_google_authenticator.so /usr/lib64/securi
 sudo ln -s /usr/local/lib/security/pam_google_authenticator.la /usr/lib64/security/pam_google_authenticator.la
 ```
 
-Add the following line to /etc/pam.d/sshd
-`auth required pam_google_authenticator.so`
+Change the contents of /etc/pam.d/sshd
+```
+auth    required        pam_google_authenticator.so
+account required        pam_unix.so
+account required        pam_nologin.so
+session required        pam_unix.so
+```
+
 
 Run google-authenticator as your login user
 `google-authenticator`
