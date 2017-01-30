@@ -6,7 +6,7 @@ For this application, we'll use this server to host websites for a variety of do
 
 ###Open up HTTP and HTTPS ports in FirewallD
 ```
-sudo firewall-cmd --add-service=http  --add-service=https --permanent
+sudo firewall-cmd --add-service={http,https} --permanent
 sudo firewall-cmd --reload
 sudo firewall-cmd --list-all
 ```
