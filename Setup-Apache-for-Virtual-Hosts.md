@@ -8,8 +8,19 @@ sudo mkdir /etc/httpd/sites-enabled
 ```
 
 Edit **`/etc/httpd/conf/httpd.conf`**
-Add this line to the end of the file:
 
+To disable requests directly to this IP, add these lines to the end of the file:
+```
+<VirtualHost *:80>
+    <Location />
+        Deny from all
+       	Options None
+        ErrorDocument 403 Forbidden.
+    </Location>
+</VirtualHost>
+```
+
+Then, to make use of the new config files, add this line to the end of the file:
 `IncludeOptional sites-enabled/*.conf`
 
 Store your virtual hosts in **`/etc/httpd/sites-available/`**:
