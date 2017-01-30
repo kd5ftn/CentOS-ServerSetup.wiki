@@ -87,7 +87,7 @@ sudo ln -s /usr/local/lib/security/pam_google_authenticator.la /usr/lib64/securi
 
 Change the contents of /etc/pam.d/sshd
 ```
-auth    required        pam_google_authenticator.so
+auth    required        pam_google_authenticator.so echo_verification_code
 account required        pam_unix.so
 account required        pam_nologin.so
 session required        pam_unix.so
