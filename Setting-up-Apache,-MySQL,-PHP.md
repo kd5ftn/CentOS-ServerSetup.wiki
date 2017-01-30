@@ -1,5 +1,7 @@
 For this application, we'll use this server to host websites for a variety of domains.
 
+Further reading: https://www.linode.com/docs/websites/lamp/lamp-on-centos-7
+
 ##Install the Basic Web Server group
 
 `sudo yum groupinstall "Basic Web Server"`
@@ -26,5 +28,17 @@ If all looks good, set Apache to automatically startup on boot:
 
 `sudo systemctl enable httpd`
 
+##Install MySQL/MariaDB
+```
+$ sudo yum install mariadb-server
+$ sudo systemctl start mariadb
+$ sudo systemctl status mariadb
+$ sudo systemctl enable mariadb
+```
 
-##Install MySQL
+MariaDB includes a security script to change some of the less secure default options for things like remote root logins and sample users. Use this command to run the security script:
+
+`sudo mysql_secure_installation`
+
+
+##Install PHP5
