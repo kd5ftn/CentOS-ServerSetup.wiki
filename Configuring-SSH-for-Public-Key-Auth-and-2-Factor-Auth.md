@@ -118,10 +118,25 @@ $ sudo su
 $ firewall-cmd --state
 ```
 
-Add the new port to FirewallD permanently, then restart the service, and confirm that it's been added:
+Add a new service to FirewallD, that way we don't forget why this seemingly random port is open when we list the config.
+
+`$ sudo nano /etc/firewalld/services/ssh426.xml` (Use your port number or other descriptor in the name
+
 ```
-$ sudo firewall-cmd --add-port 2345/tcp --permanent
-$ systemctl restart firewalld
+<?xml version="1.0" encoding="utf-8"?>
+<service>
+ <short>ssh426</short>
+ <description>SSH on Custom Port</description>
+ <port protocol="tcp" port="426"/>
+</service>
+```
+
+Add the new port to FirewallD permanently, then restart the service, and confirm that it's been added:
+
+```
+$ sudo firewall-cmd --add-service=ssh426 --permanent
+$ sudo firewall-cmd --remove-service=ssh --permanent
+$ firewall-cmd --reload
 $ firewall-cmd --list-all
 ```
 
