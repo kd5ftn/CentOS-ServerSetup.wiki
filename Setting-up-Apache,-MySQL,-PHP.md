@@ -47,4 +47,6 @@ Test the server:
 `$ mysqladmin -u root -p version`
 
 
-##Install PHP5
+##Install PHP
+
+`$ sudo yum install php php-pear php-mysql`
