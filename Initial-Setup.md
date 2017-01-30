@@ -51,17 +51,13 @@ Give the user access permissions to the authorized_keys file:
 `> sudo chown -R user:user /home/user/.ssh/`
 
 ###Test Login
-Exit the ssh connection:
-
-`> exit`
-
-Reconnect as the user:
+In a new session, test the SSH connection as the user
 
 `> ssh user@ip`
 
-Once sucessfully logged in as the user, let's test and confirm we have sudo access:
+Once successfully logged in as the user, let's test and confirm we have sudo access:
 
-`> ls -la /root`
+`> sudo ls /root`
 
 ###Update the system:
 `sudo yum update`
