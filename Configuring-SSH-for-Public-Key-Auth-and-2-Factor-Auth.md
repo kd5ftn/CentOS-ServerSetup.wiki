@@ -93,6 +93,20 @@ account required        pam_nologin.so
 session required        pam_unix.so
 ```
 
+> **Optional - Bypass 2FA for certain IPs**
+>
+> Add to top of  /etc/pam.d/sshd:
+>
+> `auth [success=done default=ignore] pam_access.so        accessfile=/etc/security/access-local.conf'
+>
+> Create  /etc/security/access-local.conf:
+> 
+> ```
++ : ALL : LOCAL
++ : ALL : allowed-ip-address or allowed-ip-range #EG: 10.0.1.1/24
+- : ALL : ALL
+```
+
 
 Run google-authenticator as your login user
 `google-authenticator`
